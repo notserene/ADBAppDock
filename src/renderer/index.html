@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ADBAppDock</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="rail">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <rect x="4" y="2.5" width="16" height="19" rx="4" />
+              <path d="M9 7h6M9 11h6M9 15h3" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>ADBAppDock</strong>
+            <small id="brand-version">v—</small>
+          </span>
+        </div>
+
+        <nav class="nav" id="nav">
+          <button data-action="nav" data-view="overview" class="nav-item is-active">
+            <span class="nav-icon">◉</span> Overview
+          </button>
+          <button data-action="nav" data-view="apps" class="nav-item">
+            <span class="nav-icon">▦</span> Apps
+          </button>
+          <button data-action="nav" data-view="processes" class="nav-item">
+            <span class="nav-icon">☷</span> Processes
+          </button>
+          <button data-action="nav" data-view="rescue" class="nav-item">
+            <span class="nav-icon">✚</span> Bootloop rescue
+          </button>
+          <button data-action="nav" data-view="console" class="nav-item">
+            <span class="nav-icon">›_</span> Console
+          </button>
+          <button data-action="nav" data-view="settings" class="nav-item">
+            <span class="nav-icon">⚙</span> Settings
+          </button>
+          <button data-action="nav" data-view="about" class="nav-item">
+            <span class="nav-icon">ⓘ</span> About
+          </button>
+        </nav>
+
+        <div class="rail-footer">
+          <div class="adb-pill" id="adb-pill">
+            <span class="dot" id="adb-dot"></span>
+            <span id="adb-label">Detecting ADB…</span>
+          </div>
+          <button class="link-button" data-action="adb-redetect">Re-detect</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div id="view" class="view"></div>
+      </main>
+    </div>
+
+    <div id="lock" class="lock" role="dialog" aria-live="polite">
+      <div class="lock-card">
+        <div class="lock-badge" id="lock-badge">UPDATE</div>
+        <h1 id="lock-title">Checking for updates…</h1>
+        <p id="lock-text">ADBAppDock verifies that this copy is on the latest release before it starts.</p>
+        <div class="lock-actions" id="lock-actions"></div>
+        <p class="fineprint" id="lock-fineprint"></p>
+      </div>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

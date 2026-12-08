@@ -1,0 +1,22 @@
+{
+  "name": "adbappdock",
+  "productName": "ADBAppDock",
+  "version": "1.0.0",
+  "description": "ADB application manager for Android, with an automatic soft-brick rescue mode.",
+  "author": {
+    "name": "Serene",
+    "url": "https://serene-trackrecord.vercel.app/"
+  },
+  "license": "MIT",
+  "private": true,
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "pack": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}
